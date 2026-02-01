@@ -1,0 +1,36 @@
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# Logs and cache
+logs/*
+!logs/.gitkeep
+cache/*
+!cache/.gitkeep
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
+INSTALL.md
+DOCKER.md
+*.md
+
+# Temporary files
+*.tmp
+*.bak
+*.backup

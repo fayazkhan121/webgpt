@@ -1,0 +1,31 @@
+# Logs
+logs/*.log
+logs/*.txt
+!logs/.gitkeep
+
+# Cache
+cache/*
+!cache/.gitkeep
+
+# Configuration (if contains sensitive data)
+config/database.php
+config/config.php
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.backup

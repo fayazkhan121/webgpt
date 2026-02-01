@@ -1,0 +1,243 @@
+/**
+ * Advanced Chat-Specific Styles
+ * Enhanced animations and interactions
+ */
+
+.chat-messages {
+    scroll-behavior: smooth;
+    scroll-padding-bottom: var(--spacing-xl);
+}
+
+.message {
+    animation: messageFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes messageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(100%);
+    }
+}
+
+.message.typing {
+    opacity: 0.8;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.message.typing::after {
+    content: '...';
+    animation: typingDots 1.4s steps(4, end) infinite;
+    display: inline-block;
+    width: 1em;
+}
+
+@keyframes typingDots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}
+
+.message.user {
+    animation-delay: 0.1s;
+}
+
+.message.assistant {
+    animation-delay: 0.2s;
+}
+
+/* Message hover effects */
+.message:hover {
+    transform: translateY(-2px);
+    transition: transform var(--transition-base);
+}
+
+.message.user:hover {
+    box-shadow: 0 10px 25px -5px rgba(16, 163, 127, 0.3);
+}
+
+.message.assistant:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Code blocks in messages */
+.message-content pre {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    overflow-x: auto;
+    margin: var(--spacing-sm) 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.message-content code {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875em;
+    font-family: 'Courier New', monospace;
+}
+
+/* Links in messages */
+.message-content a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    transition: color var(--transition-base);
+}
+
+.message-content a:hover {
+    color: var(--primary-light);
+}
+
+/* Lists in messages */
+.message-content ul,
+.message-content ol {
+    margin: var(--spacing-sm) 0;
+    padding-left: var(--spacing-xl);
+}
+
+.message-content li {
+    margin: var(--spacing-xs) 0;
+}
+
+/* Smooth scroll indicator */
+.chat-messages::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.chat-messages:not(:hover)::after {
+    opacity: 0.3;
+}
+
+/* Enhanced input focus state */
+.input-wrapper textarea:focus {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Send button loading state */
+.btn-send.loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-send.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Message timestamp hover */
+.message-time {
+    transition: opacity var(--transition-base);
+}
+
+.message:hover .message-time {
+    opacity: 1;
+}
+
+/* Responsive message adjustments */
+@media (max-width: 768px) {
+    .message {
+        padding: var(--spacing-md) var(--spacing-lg);
+        max-width: 95%;
+    }
+    
+    .message-content {
+        font-size: 0.875rem;
+    }
+    
+    .message-time {
+        font-size: 0.6875rem;
+    }
+}
+
+/* Dark mode support (if system prefers) */
+@media (prefers-color-scheme: dark) {
+    .message.assistant {
+        background: var(--message-assistant-bg);
+    }
+}
+
+/* Selection styling */
+.message-content::selection {
+    background: rgba(16, 163, 127, 0.3);
+    color: var(--text-light);
+}
+
+/* Smooth transitions for all interactive elements */
+.message,
+.btn-send,
+.input-wrapper,
+.btn-icon {
+    will-change: transform;
+}
+
+/* Performance optimization */
+.chat-messages {
+    contain: layout style paint;
+}
+
+.message {
+    contain: layout style;
+}
